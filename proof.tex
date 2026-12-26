@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Spin squeezing with a fixed number of interaction partners},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}QUANTUM METROLOGY \quad / \quad SPIN SQUEEZING}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mean}{\mathop{\rm avg}\nolimits}
+\begin{document}
+{\huge\bfseries\color{ink}Spin squeezing with limited connectivity\par}
+{\large\color{green}Can opposite signs of Ising interactions improve the leading precision?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad One commuting pulse}
+For integers $m\ge2$ take $N=m^3$ spins and let $d=m^2$. Prepare the $+1$ eigenstate of Pauli $X$ at every site and apply
+\[
+ U=\exp\!\left[-\frac{\ii}{2}\sum_{i<j}\theta_{ij} Z_i Z_j\right],
+ \qquad -\pi/2<\theta_{ij}<\pi/2 .
+\]
+The real symmetric angle array has zero diagonal. At most $d$ entries in each row are nonzero. There is no constraint on geometry or on the equality of the nonzero angles. The only controls in the pulse are these angles.
+
+Write $P_\Sigma=\sum_i P_i$ for each Pauli component. In the output state take the squared Wineland squeezing parameter
+\[
+ \xi^2=\frac{N\,\min_{\phi}\Var(Y_\Sigma\cos\phi+Z_\Sigma\sin\phi)}
+              {\av{X_\Sigma}^2}.
+\]
+Let $S_m$ be the infimum over the stated angles and $S_m^+$ the infimum for $\theta_{ij}\ge0$. For $r=0,1$ set
+\[
+ C_r=\min_{u>0}\frac{\ee^u(\ee^u-u+r u^3/6)}u .
+\]
+
+\textbf{Open question.} Is
+\[
+ \boxed{\displaystyle\liminf_{m\to\infty}m^2 S_m=C_1\ ?}
+\]
+
+\subt{Results for review}
+We prove $\lim m^2 S_m^+=C_1=3.8130396854\ldots$ and
+\[
+ C_0=3.7113917307\ldots\ \le\ \liminf m^2 S_m
+       \le\limsup m^2 S_m\le C_1 .
+\]
+In the nonnegative case the extra $u^3/6$ comes from different spins interacting with the same triples of neighbors. The scaling $d=N^{2/3}$ makes this contribution of order one. It is precisely the contribution for which our lower bound uses the sign restriction.
+\page{2 \quad Decomposing the transverse noise}
+Write
+\[
+ t_{ij}=\tan\theta_{ij},\quad p_i=\prod_j\cos\theta_{ij}>0,\qquad
+ M=\mean_i p_i,\qquad c=\mean_i p_i\sum_j t_{ij}.
+\]
+In the initial product state write $|S\rangle$ for the vector obtained by applying $Z_j$ at each site in $S$. These are the orthonormal $X$-basis states, with $|\emptyset\rangle$ the input. Define $t_{iS}=\prod_{j\in S}t_{ij}$ and let $\Gamma_i$ denote the interaction neighbors.
+
+With $L_i=\sum_j\theta_{ij}Z_j$, conjugation gives
+\[
+ U^\dagger Y_i U=Y_i\cos L_i+X_i\sin L_i .
+\]
+The expansion of $\exp(\ii L_i)$ now yields
+\begin{align*}
+ U^\dagger Y_i U|\emptyset\rangle
+ &=-\ii p_i\sum_{\substack{S\subset\Gamma_i\\ |S|\ {\rm even}}}
+    (-1)^{|S|/2}t_{iS}|S\cup\{i\}\rangle\\
+ &\quad+p_i\sum_{\substack{S\subset\Gamma_i\\ |S|\ {\rm odd}}}
+    (-1)^{(|S|-1)/2}t_{iS}|S\rangle .
+\end{align*}
+The corresponding $Z_i$ vector is $|\{i\}\rangle$. Thus both transverse means vanish, and similarly $\av{X_\Sigma}=NM$. The symmetrized covariance of $Y_\Sigma,Z_\Sigma$ divided by $N$ takes the form
+\[
+ \begin{pmatrix}v+c^2&c\\c&1\end{pmatrix},
+ \qquad \xi^2=\lambda_{\min}/M^2 .
+\]
+Here $v$ is the determinant. For each $k$ let $V_k$ be the squared norm of the sum over all sites of the terms with $|S|=k$, divided by $N$. Different orders are orthogonal in real inner product. When basis labels overlap between consecutive orders, one amplitude is real and the other purely imaginary. Therefore
+\[
+ v=\mean_i p_i^2+(V_1-c^2)+\sum_{k=2}^d V_k,\qquad
+ V_1=\mean_j\left(\sum_i p_i t_{ij}\right)^2\ge c^2 . \tag{1}
+\]
+In particular $v\ge M^2$. Each order $k$ has at most $N\binom dk$ distinct labels. Summing the amplitudes of that order before applying Cauchy--Schwarz gives
+\[
+ V_k\ \ge\ \frac{(\mean_i p_i\, e_k(t_i))^2}{\binom dk}, \tag{2}
+\]
+where $e_k$ denotes the elementary symmetric polynomial of the row.
+\page{3 \quad Controlling nonuniform angles}
+Delete entries $|t_{ij}|>\epsilon=d^{-1/3}$ from each row by replacing them by zero. Denote the new entries by $l_{ij}$ and put
+\[
+ x_i=\frac1{\sqrt d}\sum_j l_{ij},\qquad
+ R_i=\sum_j l_{ij}^2,\qquad
+ \alpha_d=\frac{\log(1+\epsilon^2)}{\epsilon^2}\longrightarrow1.
+\]
+We keep the original $p_i$. Since $x_i^2\le R_i$,
+\[
+ p_i\le\exp(-\alpha_d R_i/2)\le \exp(-\alpha_d x_i^2/2). \tag{3}
+\]
+This uses the decreasing ratio $\log(1+t)/t$ for $t>0$.
+
+\subt{Uniform approximation at each fixed order}
+For every fixed integer $k\ge1$,
+\[
+ \frac{p_i\,e_k(t_i)}{\sqrt{\binom dk}}
+        =\frac{p_i x_i^k}{\sqrt{k!}}+o(1) \tag{4}
+\]
+uniformly in the rows and all angles. To see this, suppose there are $h$ deleted entries in a row. If $h\le d^{4/5}$, the fraction of $k$-subsets touching a deletion after padding to length $d$ is at most $kh/d$. Their normalized sum is bounded in absolute value by $\sqrt{kh/d}$ by Cauchy--Schwarz, since
+\[
+ \sum_{S\subset\Gamma_i}p_i^2 t_{iS}^2=p_i^2\prod_{j\in\Gamma_i}(1+t_{ij}^2)=1.
+\]
+If $h>d^{4/5}$, each $p_i |t_{iS}|$ for $|S|=k$ is bounded by $(1+\epsilon^2)^{-(h-k)/2}$. The product contains at least $h-k$ cosine factors at deleted sites, and every selected site contributes a sine of modulus at most one. The decay beats any fixed polynomial in $d$.
+
+For the retained entries, the terms with repeated indices in $(\sum_j l_{ij})^k$ have total absolute value at most
+\[
+ \binom k2 R_i\,\left(\sum_j |l_{ij}|\right)^{k-2}\quad(k\ge2).
+\]
+This follows by choosing a repeated pair of positions. Using $\sum_j |l_{ij}|\le\sqrt{dR_i}$ and (3), their contribution after multiplying by $p_i/d^{k/2}$ is $O_k(d^{-1})$. The remaining terms are $k!e_k(l_i)$. This proves (4) by the fixed-$k$ asymptotic of the binomial coefficient. In particular even near-singular tangents are covered.
+\page{4 \quad A bound allowing both signs}
+Take any sequence with $d\xi^2\le K$ for some fixed $K$. This restriction suffices for lower bounds on a finite liminf. By Cauchy--Schwarz and the subset normalization on page 3, $|c|\le\sqrt d$. Since the larger eigenvalue is at most the trace,
+\[
+ M^2\le v\le\frac{K M^2}{d}\,(1+v+c^2).
+\]
+It follows that $v=O(1)$ and $|c|/\sqrt d$ is bounded away from zero. By (4) the latter implies that $M$ is also bounded away from zero. Indeed for any $A>0$ the mean of $p_i|x_i|$ is at most $AM+\sup_{|x|>A}|x|\exp(-\alpha_d x^2/2)$, and the tail can be made uniformly small for large $d$.
+
+\subt{A probability law on local fields}
+After taking a subsequence suppose $M\to M_0>0$ and let $X$ have the limiting law of the $x_i$ with probabilities $p_i/(NM)$. Such a subsequence exists by (3), which gives a uniform Gaussian tail bound and convergence of every fixed moment along a weakly convergent subsequence. Moreover
+\[
+ \E\exp(X^2/2)\le1/M_0,\qquad
+ y:=\E X=\lim\frac{c}{M\sqrt d}\ne0 .
+\]
+For the first claim use $p_i\exp(\alpha_d x_i^2/2)\le1$, first taking bounded truncations with any exponent below $1/2$, then increasing to $1/2$. Jensen gives $M_0\le\exp(-y^2/2)$.
+
+Let $X'$ be an independent copy. Apply (1), (2) and (4) to finitely many orders and then increase the cutoff. This gives
+\begin{align*}
+ \liminf v&\ge M_0^2\left(1+\sum_{k\ge2}\frac{(\E X^k)^2}{k!}\right)\\
+ &=M_0^2\E[\exp(XX')-XX']\ge M_0^2(\exp(y^2)-y^2).
+\end{align*}
+Absolute integrability follows from $2|XX'|\le X^2+X'^2$. Applying Jensen to $XX'$ avoids assuming any sign for the odd moments.
+
+The larger eigenvalue divided by $d$ tends to $M_0^2 y^2$ by its diagonal and trace bounds. Since the determinant equals $v$, with $u=y^2$ we obtain
+\[
+ \liminf d\xi^2\ge\frac{\ee^u-u}{M_0^2 u}\ge C_0. \tag{5}
+\]
+\page{5 \quad The cost of common triples}
+Assume now that all angles are nonnegative. At $k=3$ different centers can send amplitudes to the same basis state $|S\rangle$. In this case all such amplitudes have the same sign. We split $V_3$ into diagonal terms in the center indices and cross terms.
+
+The diagonal part is $\mean_i p_i^2\sum_{|S|=3}t_{iS}^2$. It already satisfies the right side of (2) with $k=3$, by Cauchy--Schwarz over all individual pairs $(i,S)$ before combining coincident labels. Thus we can add a lower bound for the cross terms without counting their contribution twice.
+
+\subt{A weighted overlap bound}
+For $i\ne j$ put $G_{ij}=\sum_h l_{ih}l_{jh}$. The cross contribution is at least
+\[
+ \frac1N\sum_{i\ne j}p_i p_j\, e_3\big((l_{ih}l_{jh})_{h=1}^N\big)
+ \ \ge\ \frac1{6N}\sum_{i\ne j}p_i p_j (G_{ij}-2\epsilon^2)_+^3 .
+\]
+Indeed each retained product lies in $[0,\epsilon^2]$. In summing over ordered distinct triples, each previously selected index removes at most $\epsilon^2$ from the available sum.
+
+Extend $G$ to the diagonal by $G_{ii}=R_i$. Then
+\[
+ \sum_{i,j}p_i p_j G_{ij}
+ =\sum_h\left(\sum_i p_i l_{ih}\right)^2
+ \ge N d\,(\mean_i p_i x_i)^2,\qquad
+ \sum_i p_i^2 G_{ii}\le N
+\]
+by the subset identity. Put $P=\sum_{i\ne j}p_i p_j\sim N^2M_0^2$. The weighted mean of $G_{ij}$ off the diagonal is at least $(d/N)(y^2+o(1))$. Also $\epsilon^2=o(d/N)$ since $d/N=d^{-1/2}$.
+
+Jensen's inequality for the convex positive-part cube bounds the cross contribution from below by
+\[
+ \frac P{6N}\left(\frac dN\right)^3(y^6+o(1))
+     =\frac{M_0^2 y^6}{6}+o(1),
+\]
+using $d^3=N^2$. Inserting this term into (5) gives $\liminf d\xi^2\ge C_1$ for nonnegative angles. The weighted argument permits irregular graphs and includes vertices with arbitrarily small polarization.
+\page{6 \quad A regular graph construction}
+Take a simple $D$-regular graph with $D\le d$, $D/d\to1$, and set every edge tangent to $t=\sqrt{u/d}$ for fixed $u>0$. Write $a_{ij}$ for adjacency, $h_{ij}$ for the number of common neighbors of $i,j$, and
+\[
+ P_0=(1+t^2)^{-D},\qquad
+ R(h)=\frac{(1+t^2)^h-(1-t^2)^h}{2}.
+\]
+Then $M^2=P_0$, $c=MDt$, and the normalized total $Y$ variance is
+\[
+ v+c^2=1+\frac{P_0}N\sum_{i\ne j}(1+t^2)^{a_{ij}} R(h_{ij}). \tag{6}
+\]
+For each pair of distinct centers in Section 2 the real components agree in their label on odd subsets of their common neighbors. Their product sum is $P_0R(h_{ij})$. The imaginary components can agree only for adjacent centers, when each subset must include the other center along with an odd common subset. These add $P_0t^2 R(h_{ij})$. Each center contributes one to its own squared norm.
+
+Since $\sum_{j\ne i}h_{ij}=D(D-1)$,
+\[
+ v=1-P_0 Dt^2+\frac{P_0}N\sum_{i\ne j}
+       \left[(1+t^2)^{a_{ij}} R(h_{ij})-h_{ij}t^2\right]. \tag{7}
+\]
+
+\subt{Common-neighbor counts on the scale $m$}
+Suppose $\max_{i\ne j} h_{ij}=O(m)$ and $N^{-2}\sum_{i\ne j}(h_{ij}/m)^3\to1$. The contribution from the extra adjacency factor in brackets, after division by $N$, is $O(Dt^2 m t^2)=o(1)$. The expansion
+\[
+ R(h)=ht^2+\binom h3 t^6+O((h t^2)^5)
+\]
+is uniform here. The sum of the remainders divided by $N$ is $O(Nm^{-5})$. The cubic terms after summation and division by $N$ tend to $u^3/6$, since $Nm^3=d^3$.
+
+Consequently $v\to1-\ee^{-u}u+\ee^{-u}u^3/6$, while $c^2/d\to u\ee^{-u}$. Taking the smaller eigenvalue by the determinant identity gives
+\[
+ d\xi^2\ \longrightarrow\ \frac{\ee^u(\ee^u-u+u^3/6)}{u}. \tag{8}
+\]
+\page{7 \quad Two ways to realize the counts}
+\subt{A circulant for every sufficiently large $m$}
+On $\Z/N\Z$ select each two-element pair of differences $\{s,-s\}$ independently with probability $\rho=(1-m^{-1/4})/m$. Exclude zero and any self-inverse difference. Join vertices whose difference is selected. All vertices have the same degree $D$ with mean $(N-O(1))\rho$ and variance $O(m^2)$. With probability tending to one $D/d\to1$ and $D\le d$, for instance by bounding the deviation by $m^{3/2}$.
+
+For each nonzero difference $x$ the common-neighbor count is the sum over $z$ of the indicator that $z,z-x$ are both selected. Only $O(1)$ terms involve excluded labels or the same unordered pair twice, since $2z=x$ has at most two solutions. Each other term has expectation $\rho^2$. A given selection variable occurs in at most four terms. Consequently the remaining terms can be partitioned into at most seven collections of independent indicators by greedily coloring their dependency graph, whose maximum degree is at most six.
+
+For each collection the mean is $O(m)$, so the probability of deviation greater than $m^{2/3}$ is at most $2\exp(-c m^{1/3})$ by Bernstein's inequality. A union bound over collections and all nonzero $x$ thus gives common-neighbor counts $m(1+o(1))$ uniformly with probability tending to one. These graphs prove the upper bound in (8) for all sufficiently large sizes of the stated form.
+
+\subt{An explicit family when $m$ is a power of two}
+Use vertices $(a,b,z)$ over the field of $m$ elements. Connect $(a,b,z)$ to $(a',b',z')$ exactly when
+\[
+ z+z'=1+ab'+ba'.
+\]
+The rule is symmetric and loopless in characteristic two. Each vertex has $m^2$ neighbors, one for each pair $(a',b')$. Two distinct vertices above the same pair $(a,b)$ have no common neighbors. For vertices above different pairs a common neighbor solves a nontrivial affine equation in its first two coordinates, giving exactly $m$ choices.
+
+Each vertex has one neighbor over its own pair. Thus (6) reduces to
+\[
+ v+c^2=1+P_0\big[N-m+(d-1)t^2\big]R(m). \tag{9}
+\]
+The exceptional $m-1$ other vertices over its pair make a vanishing fraction, so this deterministic construction has the same limit.
+\page{8 \quad The remaining sign question}
+Define $F_r(u)=\ee^u(\ee^u-u+r u^3/6)/u$. Each $C_r$ is attained at a unique point $u_r$. Indeed $u^2\ee^{-u} F_r'(u)$ equals
+\[
+ \ee^u(2u-1)-u^2+\frac r6(u^4+2u^3).
+\]
+This expression starts at $-1$ and tends to infinity. Its derivative is positive since $\ee^u(2u+1)>2u$. Bisection yields the approximate values
+\[
+ \begin{array}{c|cc}
+ r & u_r & C_r\\ \hline
+ 0 & 0.5984224561 & 3.7113917307\\
+ 1 & 0.5693587022 & 3.8130396854
+ \end{array}
+\]
+Taking $u=u_1$ in Sections 6--7 supplies trial states of bounded $d\xi^2$. For each infimum, take a sequence of states within $o(1/d)$ of it along a subsequence realizing the liminf. Applying Sections 4--5 and the upper construction proves all asserted bounds of Section 1.
+
+\subt{An obstruction to the nonnegative argument}
+Consider the complete bipartite graph with two centers and three leaves. Give every edge tangent $t>0$ except one edge of tangent $-t$. Both centers have $p_i=(1+t^2)^{-3/2}$. Their real order-three amplitudes on the triple of leaves cancel exactly. The leaves have degree two, so $V_3=0$ although the order-three diagonal sum is strictly positive.
+
+This example also fits $m=2$ by adding three isolated spins. It disproves an extension of the diagonal estimate to signed angles. It gives no evidence of an asymptotic improvement in metrological precision. Cancellation can also decrease $|c|$, the covariance needed to tilt the squeezed quadrature. To settle the question one must compare both effects uniformly in the graph and angles or construct states with a strictly smaller limiting constant on some subsequence.
+
+\subt{Relation to previous work}
+Ising squeezing with inhomogeneous couplings and weighted graph states is studied in \cite{W,Xue}. The common-triple contribution has an analogue in the three-interaction diagrams for power-law Ising systems in \cite{F}. Recent work \cite{S} studies random graphs and the spectral dimension of XXZ systems. Here the resource is the maximum number of simultaneous partners in a single commuting pulse, and the objective uses the actual final polarization.
+\page{9 \quad Checks at finite size}
+\includegraphics[width=\linewidth]{bounds.png}
+
+\textbf{A.} The two comparison functions with their minima marked. \textbf{B.} Equation (9) at $t=\sqrt{u_1/d}$ for powers of two from 8 through 4096. The dashed lines show $C_0,C_1$. The finite values can lie on either side of the limiting constant.
+
+\subt{An exhaustive sign test at eight spins}
+For $m=2$ in the explicit family fix the magnitude of every edge tangent to $t=3/8$. Let $A$ be adjacency, $S$ the symmetric signed adjacency, $w=t^2$, $P_0=(1+w)^{-4}$, and $T=\sum_{i<j}S_{ij}$. The common-neighbor counts are zero or two. Thus each common odd subset has size one, and the calculation for (6) gives
+\[
+ c^2=P_0 wT^2/16,\qquad
+ V:=v+c^2=1+\frac{P_0w}{4}\sum_{i<j}(1+w A_{ij})(S^2)_{ij}.
+\]
+The program \texttt{graph.py} enumerates all $2^{16}$ assignments. With $z=29/100$, the rational quantity $(V-z)(1-z)-c^2$ is negative for the two uniform signs and positive otherwise. Since the larger eigenvalue is at least one, only uniform signs minimize the smaller eigenvalue at this fixed magnitude. All assignments have the same $M^2=P_0$.
+
+This test does not optimize edge magnitudes or graph topology. Separate programs check small state vectors, all pair overlaps for $m=2,4,8$, and interval enclosures for the constants and finite examples.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{W} X. Wang, A. S. S{\o}rensen and K. M{\o}lmer, \emph{Spin squeezing in the Ising model}, \href{https://arxiv.org/abs/quant-ph/0106065v1}{arXiv:quant-ph/0106065v1}.
+\bibitem{Xue} P. Xue, \emph{Spin squeezing property of weighted graph states}, \href{https://arxiv.org/abs/1204.6479v2}{arXiv:1204.6479v2}.
+\bibitem{F} M. Foss-Feig et al., \emph{Entanglement and spin-squeezing without infinite-range interactions}, \href{https://arxiv.org/abs/1612.07805v1}{arXiv:1612.07805v1}, Fig.~3 and surrounding discussion.
+\bibitem{S} A. Solfanelli et al., \emph{Robust spin-squeezing with random interaction graphs: the lesson from universality}, \href{https://arxiv.org/abs/2605.03032v2}{arXiv:2605.03032v2}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,21 @@
+u0 [0.5984224560565481 +/- 2.32e-17]
+C0 [3.711391730744862 +/- 5.41e-17]
+u1 [0.5693587021861726 +/- 4.09e-17]
+C1 [3.813039685446344 +/- 1.48e-16]
+2 [1.785070443925657 +/- 4.92e-16]
+4 [2.971087329386908 +/- 4.24e-16]
+8 [3.588102939743301 +/- 2.42e-16]
+16 [3.774807320486148 +/- 4.48e-16]
+32 [3.814510641824904 +/- 2.30e-16]
+64 [3.819027980428045 +/- 2.25e-16]
+128 [3.817349445035951 +/- 1.23e-16]
+256 [3.815523070260290 +/- 1.82e-16]
+512 [3.814363410568759 +/- 1.42e-16]
+1024 [3.813722041763035 +/- 1.48e-16]
+2048 [3.813385985070277 +/- 4.35e-16]
+4096 [3.813214115367411 +/- 2.68e-16]
+Checked all vertices and pairs for m = 2, 4, 8.
+All 65,536 eight-spin sign patterns checked over 162 exact score classes.
+Direct state vectors agreed in 71 signed examples, including exact triple cancellation.
+Numerical differentiation, binomial sums and eigensolvers matched 16 rounded values.
+Rejected 100 malformed or altered records.
